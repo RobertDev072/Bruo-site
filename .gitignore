@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.vite
+
+# Originele bron-media (de site gebruikt public/media/)
+/Media
