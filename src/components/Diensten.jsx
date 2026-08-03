@@ -22,9 +22,9 @@ export default function Diensten() {
           <p className="section-lead">Eén vakman voor het complete plaatje — van opwekken en opslaan tot verbruiken en beveiligen.</p>
         </div>
 
-        <div className="cards-grid">
+        <div className="cards-grid" data-stagger="90">
           {DIENSTEN.map(({ Icon, titel, tekst }) => (
-            <article className="card service-card" key={titel} data-reveal>
+            <article className="card service-card" key={titel} data-reveal="up">
               <div className="card-icon"><Icon /></div>
               <h3>{titel}</h3>
               <p>{tekst}</p>

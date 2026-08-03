@@ -1,4 +1,5 @@
-import useReveal from './hooks/useReveal.js'
+import useMotion from './hooks/useMotion.js'
+import ScrollProgress from './components/ScrollProgress.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import Diensten from './components/Diensten.jsx'
@@ -11,9 +12,10 @@ import Footer from './components/Footer.jsx'
 import FloatingWhatsApp from './components/FloatingWhatsApp.jsx'
 
 export default function App() {
-  useReveal()
+  useMotion()
   return (
     <>
+      <ScrollProgress />
       <Header />
       <main>
         <Hero />

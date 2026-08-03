@@ -12,17 +12,43 @@ export const CONFIG = {
   telefoonWeergave: '+31 6 42473022',
 
   email: 'info@bnelektra.nl',           // TODO: echte e-mail invullen
-  instagram: 'bnelektra',               // TODO: echte handle (zonder @)
+  instagram: 'bnelektra',               // handle (zonder @)
+
+  // Instagram-profiel voor de telefoon-mockup (momentopname; pas gerust aan).
+  // Zodra een live feed (behold.so) is gekoppeld, worden de tellers automatisch bijgewerkt.
+  instagramProfiel: {
+    naam: 'BN ELEKTRA',
+    berichten: 7,
+    volgers: 56,
+    volgend: 11,
+    bio: [
+      '⚡ Duurzame Energie & Elektrische Oplossingen',
+      '☀️ Zonnepanelen',
+      '🔋 Thuisbatterijen',
+      '💡 Laadpalen',
+    ],
+    highlights: [
+      { emoji: '🔋', label: 'Thuisbatterij' },
+      { emoji: '⚡', label: 'Meterkast' },
+      { emoji: '☀️', label: 'Zonnepanelen' },
+    ],
+  },
 
   // Locatie / SEO — BELANGRIJK voor lokale vindbaarheid in Google.
-  // Vul de plaats/regio in waar Bruno werkt (bv. 'Apeldoorn').
-  plaats: '',                           // TODO: standplaats, bv. 'Apeldoorn'
-  regio: 'Nederland',                   // TODO: werkregio, bv. 'Gelderland' of 'de Veluwe'
+  plaats: 'Alkmaar',
+  regio: 'Alkmaar & Heerhugowaard e.o.',
   domein: 'https://www.bnelektra.nl',   // TODO: definitieve domeinnaam (voor SEO/links)
 
   // Werkgebied-tekst (footer + sectie)
   werkgebied:
-    'Actief in de regio. Twijfel je of jouw adres binnen het werkgebied valt? Stuur even een appje — dat regelen we zo.',
+    'Actief in Alkmaar, Heerhugowaard en de hele omgeving in Noord-Holland. Twijfel je of jouw adres binnen het werkgebied valt? Stuur even een appje — dat regelen we zo.',
+
+  // Plaatsen in het werkgebied (tonen als "chips" + goed voor lokale SEO)
+  plaatsen: [
+    'Alkmaar', 'Heerhugowaard', 'Langedijk', 'Broek op Langedijk', 'Sint Pancras',
+    'Heiloo', 'Bergen', 'Egmond', 'Castricum', 'Uitgeest', 'Akersloot',
+    'Schagen', 'Warmenhuizen', 'Obdam', 'Hoorn',
+  ],
 
   kvk: '',                              // TODO: KvK-nummer (leeg = niet tonen)
 

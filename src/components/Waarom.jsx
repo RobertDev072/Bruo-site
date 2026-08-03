@@ -20,9 +20,9 @@ export default function Waarom() {
           </p>
           <a href="#offerte" className="btn btn-primary">Plan je gratis adviesgesprek</a>
         </div>
-        <ul className="usp-list">
+        <ul className="usp-list" data-stagger="90">
           {USPS.map((u) => (
-            <li key={u.titel} data-reveal>
+            <li key={u.titel} data-reveal="left">
               <span className="usp-ic"><IconCheck /></span>
               <div><strong>{u.titel}</strong><p>{u.tekst}</p></div>
             </li>
