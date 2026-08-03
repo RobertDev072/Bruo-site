@@ -14,11 +14,22 @@ export const CONFIG = {
   email: 'info@bnelektra.nl',           // TODO: echte e-mail invullen
   instagram: 'bnelektra',               // TODO: echte handle (zonder @)
 
+  // Locatie / SEO — BELANGRIJK voor lokale vindbaarheid in Google.
+  // Vul de plaats/regio in waar Bruno werkt (bv. 'Apeldoorn').
+  plaats: '',                           // TODO: standplaats, bv. 'Apeldoorn'
+  regio: 'Nederland',                   // TODO: werkregio, bv. 'Gelderland' of 'de Veluwe'
+  domein: 'https://www.bnelektra.nl',   // TODO: definitieve domeinnaam (voor SEO/links)
+
   // Werkgebied-tekst (footer + sectie)
   werkgebied:
     'Actief in de regio. Twijfel je of jouw adres binnen het werkgebied valt? Stuur even een appje — dat regelen we zo.',
 
   kvk: '',                              // TODO: KvK-nummer (leeg = niet tonen)
+
+  // Instagram-feed automatisch op de site.
+  // Plak hier de JSON-feed-URL van behold.so (gratis; zie README).
+  // Leeg = de site toont een nette "Volg ons"-knop i.p.v. een live feed.
+  instagramFeedUrl: '',                 // bv. 'https://feeds.behold.so/XXXXXXXXXXXX'
 }
 
 // ---- Afgeleide links (niet aanpassen) ----------------------

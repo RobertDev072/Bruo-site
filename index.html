@@ -2,16 +2,71 @@
 <html lang="nl">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>bnelektra — Zonnepanelen, Thuisbatterijen & Laadpalen | Slimme elektriciteit</title>
-    <meta name="description" content="bnelektra installeert zonnepanelen, thuisbatterijen, laadpalen, verlichting en meterkasten. Slimme elektriciteit, energie voor de toekomst. Vraag vrijblijvend een offerte aan." />
-    <meta name="theme-color" content="#0b0b0d" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
 
+    <!-- ============ PRIMAIRE SEO ============ -->
+    <!-- TODO: vervang www.bnelektra.nl door de echte domeinnaam en vul je plaats/regio aan. -->
+    <title>bnelektra | Zonnepanelen, Thuisbatterij & Laadpaal laten installeren</title>
+    <meta name="description" content="bnelektra installeert zonnepanelen, thuisbatterijen (SolaX, Alpha ESS), laadpalen, verlichting en meterkasten. Vakkundige ZZP-elektricien. ✓ Gratis offerte ✓ Persoonlijk advies ✓ Net & veilig werk." />
+    <meta name="keywords" content="zonnepanelen, thuisbatterij, thuisaccu, laadpaal, laadpaal installeren, zonnepanelen installateur, elektricien, meterkast, groepenkast, SolaX Power, Alpha ESS, verlichting, ZZP elektricien, offerte zonnepanelen" />
+    <meta name="author" content="bnelektra" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0b0b0d" />
+    <link rel="canonical" href="https://www.bnelektra.nl/" />
+
+    <!-- Lokale SEO / geo -->
+    <meta name="geo.region" content="NL" />
+    <meta name="geo.placename" content="Nederland" />
+
+    <!-- ============ OPEN GRAPH (Facebook / WhatsApp link-preview) ============ -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="bnelektra — Slimme elektriciteit, energie voor de toekomst" />
-    <meta property="og:description" content="Zonnepanelen, thuisbatterijen, laadpalen & meer. Vakwerk van een ZZP-elektricien. Vraag vrijblijvend een offerte aan." />
-    <meta property="og:image" content="/media/panelen-dak.jpg" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:site_name" content="bnelektra" />
+    <meta property="og:url" content="https://www.bnelektra.nl/" />
+    <meta property="og:title" content="bnelektra | Zonnepanelen, Thuisbatterij & Laadpaal" />
+    <meta property="og:description" content="Vakkundige installatie van zonnepanelen, thuisbatterijen en laadpalen. Persoonlijk advies en een gratis offerte." />
+    <meta property="og:image" content="https://www.bnelektra.nl/media/panelen-dak.jpg" />
+    <meta property="og:image:alt" content="Full-black zonnepanelen geïnstalleerd door bnelektra" />
+
+    <!-- ============ TWITTER / X ============ -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="bnelektra | Zonnepanelen, Thuisbatterij & Laadpaal" />
+    <meta name="twitter:description" content="Vakkundige installatie van zonnepanelen, thuisbatterijen en laadpalen. Gratis offerte." />
+    <meta name="twitter:image" content="https://www.bnelektra.nl/media/panelen-dak.jpg" />
+
+    <!-- ============ STRUCTURED DATA (schema.org) ============ -->
+    <!-- Helpt Google om je als lokaal installatiebedrijf te tonen (rich results). -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Electrician",
+      "name": "bnelektra",
+      "description": "Installatie van zonnepanelen, thuisbatterijen, laadpalen, verlichting en meterkasten door een vakkundige ZZP-elektricien.",
+      "url": "https://www.bnelektra.nl/",
+      "image": "https://www.bnelektra.nl/media/panelen-dak.jpg",
+      "logo": "https://www.bnelektra.nl/favicon.svg",
+      "telephone": "+31642473022",
+      "priceRange": "€€",
+      "areaServed": { "@type": "Country", "name": "Nederland" },
+      "sameAs": ["https://instagram.com/bnelektra"],
+      "slogan": "Slimme elektriciteit, energie voor de toekomst",
+      "knowsAbout": ["Zonnepanelen", "Thuisbatterijen", "Laadpalen", "Meterkast", "Verlichting", "SolaX Power", "Alpha ESS"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Diensten",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Zonnepanelen installeren" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Thuisbatterij installeren" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Laadpaal installeren" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Meterkast / groepenkast" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Verlichting" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Storingen & onderhoud" } }
+        ]
+      }
+    }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,6 +74,30 @@
   </head>
   <body>
     <div id="root"></div>
+
+    <!-- Crawlbare inhoud + boodschap als JavaScript uit staat -->
+    <noscript>
+      <div style="max-width:720px;margin:40px auto;padding:0 20px;font-family:sans-serif;color:#111">
+        <h1>bnelektra — zonnepanelen, thuisbatterijen &amp; laadpalen</h1>
+        <p>Slimme elektriciteit, energie voor de toekomst. Vakkundige installatie van
+          zonnepanelen, thuisbatterijen (SolaX Power, Alpha ESS), laadpalen, verlichting
+          en meterkasten door een persoonlijke ZZP-elektricien.</p>
+        <h2>Diensten</h2>
+        <ul>
+          <li>Zonnepanelen installeren</li>
+          <li>Thuisbatterijen (SolaX &amp; Alpha ESS)</li>
+          <li>Laadpalen</li>
+          <li>Meterkast &amp; groepenkast</li>
+          <li>Verlichting</li>
+          <li>Storingen &amp; onderhoud</li>
+        </ul>
+        <h2>Contact &amp; gratis offerte</h2>
+        <p>WhatsApp/telefoon: <a href="tel:+31642473022">+31 6 42473022</a><br />
+          Instagram: <a href="https://instagram.com/bnelektra">@bnelektra</a></p>
+        <p><em>Zet JavaScript aan voor de volledige website met foto's, video's en het offerteformulier.</em></p>
+      </div>
+    </noscript>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: pas de domeinnaam aan zodra die bekend is
+Sitemap: https://www.bnelektra.nl/sitemap.xml
