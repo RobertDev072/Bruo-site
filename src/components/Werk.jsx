@@ -26,7 +26,7 @@ export default function Werk() {
         </div>
 
         <h3 className="video-head" data-reveal>Bekijk het in beweging</h3>
-        <div className="video-grid" data-stagger="120">
+        <div className="video-grid video-grid-3" data-stagger="120">
           <div className="video-card" data-reveal="up">
             <video controls preload="metadata" playsInline poster="/media/panelen-dak.jpg">
               <source src="/media/werk-video-1.mp4" type="video/mp4" />
@@ -36,6 +36,12 @@ export default function Werk() {
           <div className="video-card" data-reveal="up">
             <video controls preload="metadata" playsInline poster="/media/batterij-buiten-alpha.jpg">
               <source src="/media/werk-video-2.mp4" type="video/mp4" />
+              Je browser ondersteunt geen video.
+            </video>
+          </div>
+          <div className="video-card" data-reveal="up">
+            <video controls preload="metadata" playsInline>
+              <source src="/media/werk-video-3.mp4" type="video/mp4" />
               Je browser ondersteunt geen video.
             </video>
           </div>
