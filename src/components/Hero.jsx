@@ -16,16 +16,14 @@ export default function Hero() {
 
       <div className="container hero-inner">
         <p className="hero-eyebrow" data-reveal>
-          <span className="pulse-dot" /> Slimme elektriciteit &middot; Energie voor de toekomst
+          <span className="pulse-dot" /> BN Elektra · Regio Alkmaar
         </p>
         <h1 className="hero-title" data-reveal="up">
-          Zonnepanelen, thuisbatterijen &amp;<br />
-          <span className="grad-text">laadpalen</span> — vakkundig geïnstalleerd
+          Zonnepanelen, thuisbatterijen &amp;{" "}
+          <span className="accent-text">laadpalen</span>
         </h1>
         <p className="hero-sub" data-reveal="up">
-          Je persoonlijke elektricien voor duurzame energie in en om het huis.
-          Van zonnepanelen en thuisaccu's tot laadpalen, verlichting en de meterkast —
-          netjes, veilig en met kwaliteitsmerken zoals SolaX en Alpha&nbsp;ESS.
+          Bruno installeert zonnepanelen, thuisbatterijen en laadpalen in Alkmaar, Heerhugowaard en omgeving. Ook voor je meterkast en verlichting kun je bij hem terecht.
         </p>
         <div className="hero-actions" data-reveal="up">
           <a href="#offerte" className="btn btn-primary btn-lg">Gratis offerte aanvragen</a>

@@ -10,25 +10,26 @@ const LINKS = [
 
 export default function Header() {
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   // Voorkom scrollen van de pagina als het mobiele menu open is
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
+    const desktop = window.matchMedia("(min-width: 901px)")
+    const close = () => setOpen(false)
+    const onKey = (event) => { if (event.key === "Escape") close() }
+    desktop.addEventListener("change", close)
+    document.addEventListener("keydown", onKey)
+    return () => {
+      document.body.style.overflow = ''
+      desktop.removeEventListener('change', close)
+      document.removeEventListener('keydown', onKey)
+    }
   }, [open])
 
   return (
-    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`} id="top">
+    <header className="site-header" id="top">
       <div className="container header-inner">
-        <a href="#top" className="brand" aria-label="bnelektra home" onClick={() => setOpen(false)}>
+        <a href="#hero" className="brand" aria-label="bnelektra home" onClick={() => setOpen(false)}>
           <Logo />
         </a>
 

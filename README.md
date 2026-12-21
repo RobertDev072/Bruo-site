@@ -27,8 +27,7 @@ npm run preview    # dist/ lokaal bekijken
 Alle bedrijfsgegevens (WhatsApp-nummer, e-mail, Instagram, werkgebied, KvK) staan
 op één plek in [`src/data/config.js`](src/data/config.js).
 
-Het logo: zet een `logo.png` in `public/media/` en die verschijnt automatisch;
-tot die tijd toont de site een SVG-wordmark in de huisstijl.
+Het woordmerk staat in `public/media/logo.svg`.
 
 ## SEO
 
@@ -63,10 +62,10 @@ opbouw, dus een eigen serverless-oplossing via de Meta Graph API kan later ook.)
 ## Structuur
 
 ```
-public/media/     foto's, video's, favicon en (optioneel) logo.png
+public/media/     foto's, video's, favicon en logo.svg
 src/
   data/config.js  centrale bedrijfsgegevens
   components/      Header, Hero, Diensten, Werk, Waarom, Werkgebied, Offerte, Footer, ...
   hooks/           scroll-reveal animatie
-  index.css        huisstijl (zwart + oranje/geel gradient)
+  index.css        huisstijl (zwart + zilver/blauw gradient)
 ```

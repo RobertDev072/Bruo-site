@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 574 96" fill-rule="evenodd">
+  <title>BN Elektra</title>
+  <defs>
+    <linearGradient id="silver" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".55" stop-color="#fafafa"/><stop offset="1" stop-color="#999da3"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#25caff"/><stop offset=".6" stop-color="#009eee"/><stop offset="1" stop-color="#004eaf"/>
+    </linearGradient>
+    <path id="e" d="M0 35Q0 16 17 16H51Q68 16 68 31V46H20V49Q20 53 25 53H67V65H16Q0 65 0 50ZM20 35H48V32Q48 28 44 28H25Q20 28 20 33Z"/>
+  </defs>
+  <g transform="translate(43 4) skewX(-22)">
+    <g fill="url(#silver)">
+      <path d="M0 0H20V16H52Q68 16 68 32V48Q68 65 51 65H0ZM20 29V52H43Q48 52 48 47V34Q48 29 43 29Z"/>
+      <path d="M73 65V16H125Q141 16 141 32V65H121V34Q121 29 116 29H93V65Z"/>
+      <use href="#e" x="146"/>
+      <path d="M36 5L205 0V6Z"/>
+    </g>
+    <g fill="url(#blue)">
+      <path d="M219 0H239V65H219Z"/>
+      <use href="#e" x="244"/>
+      <path d="M317 65V3H337V34L356 16H382L354 39L384 65H356L337 46V65Z"/>
+      <path d="M388 6H408V16H426V29H408V47Q408 52 413 52H426V65H404Q388 65 388 49V29H380V16H388Z"/>
+      <path d="M431 65V32Q431 16 447 16H475V29H456Q451 29 451 34V65Z"/>
+      <path d="M480 16H525Q541 16 541 32V65H490Q474 65 474 49Q474 34 490 34H521V32Q521 28 516 28H480ZM521 45H499Q494 45 494 49Q494 53 499 53H521Z"/>
+      <path d="M245 -3H498L493 1H339L335 -1H302L299 3H245Z"/>
+    </g>
+  </g>
+  <path fill="url(#silver)" d="M47 75H67L47 94H27Z"/>
+  <path fill="url(#blue)" d="M20 75H40L20 94H0ZM73 75H536Q539 68 553 68V73H568V78H553V84H568V89H553V94Q539 94 535 82H66Z"/>
+</svg>
