@@ -5,7 +5,8 @@ import Werk from './components/Werk.jsx'
 import Werkgebied from './components/Werkgebied.jsx'
 import Offerte from './components/Offerte.jsx'
 import Footer from './components/Footer.jsx'
-import { photos } from './data/pages.js'
+import Gallery from './components/Gallery.jsx'
+import { photos, galleryPage } from './data/pages.js'
 
 function Service({ page }) {
   const [image, caption] = photos[page.photo]
@@ -32,13 +33,13 @@ export default function App({ page }) {
   return <>
     <Header />
     <main>
-      {page.slug ? <Service page={page} /> : <><Hero /><Diensten /><Werk /><Werkgebied /></>}
-      <section id="waarom" className="container section split faq">
+      {page.slug === galleryPage.slug ? <Gallery /> : page.slug ? <Service page={page} /> : <><Hero /><Diensten /><Werk /><Werkgebied /></>}
+      {page.questions && <section id="waarom" className="container section split faq">
         <div><p className="label">Voor je aanvraag</p><h2>Veelgestelde vragen</h2></div>
         <div>{page.questions.map(([q, a]) =>
           <details key={q}><summary>{q}</summary><p>{a}</p></details>
         )}</div>
-      </section>
+      </section>}
       <Offerte dienst={page.form} />
     </main>
     <Footer />

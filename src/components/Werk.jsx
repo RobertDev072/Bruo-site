@@ -5,7 +5,7 @@ export default function Werk() {
   return <section id="werk" className="dark">
     <div className="container section">
       <p className="label">Projecten</p>
-      <div className="project-title"><h2>Bij mensen thuis</h2><a href={instagramUrl}>Meer op Instagram</a></div>
+      <div className="project-title"><h2>Bij mensen thuis</h2><a href={instagramUrl} target="_blank" rel="noreferrer">Volg @bnelektra op Instagram</a></div>
       <div className="projects">
         {[2, 4, 3].map(i => {
           const [src, caption] = photos[i]
@@ -17,6 +17,7 @@ export default function Werk() {
           </figure>
         })}
       </div>
+      <a className="btn gallery-link" href="/galerij">Bekijk alle foto’s en video’s <span aria-hidden="true">→</span></a>
       <details>
         <summary>Bekijk drie installatievideo’s</summary>
         <div className="projects">

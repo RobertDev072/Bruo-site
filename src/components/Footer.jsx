@@ -7,6 +7,7 @@ export default function Footer() {
     <div className="container section">
       <div><a href="/"><Logo /></a>
         <p>Elektricien in regio Alkmaar</p>
+        <a href="/galerij">Projectgalerij</a>
         {CONFIG.kvk && <p>KvK {CONFIG.kvk}</p>}
       </div>
       <div>
@@ -14,7 +15,7 @@ export default function Footer() {
         <a href={'tel:+' + CONFIG.whatsapp}>{CONFIG.telefoonWeergave}</a>
         <a href={whatsappUrl()}>WhatsApp</a>
         <a href={'mailto:' + CONFIG.email}>{CONFIG.email}</a>
-        <a href={instagramUrl}>Instagram</a>
+        <a href={instagramUrl} target="_blank" rel="noreferrer">Instagram @{CONFIG.instagram}</a>
       </div>
       <div><h3>Diensten</h3>
         {services.map(s => <a key={s.slug} href={'/' + s.slug}>{s.name}</a>)}

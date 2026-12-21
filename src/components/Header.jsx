@@ -26,7 +26,7 @@ export default function Header() {
       </button>
       <nav id="menu" className={open ? 'open' : ''} onClick={() => setOpen(false)} aria-label="Hoofdmenu">
         <a href="/#diensten">Diensten</a>
-        <a href="/#werk">Projecten</a>
+        <a href="/galerij">Projecten</a>
         <a href="/#werkgebied">Werkgebied</a>
         <a href="#contact">Contact</a>
         <a className="btn" href="#offerte">Offerte aanvragen <span aria-hidden="true" className="arrow" /></a>

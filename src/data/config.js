@@ -30,7 +30,7 @@ export const CONFIG = {
 
 // ---- Afgeleide links (niet aanpassen) ----------------------
 
-export const instagramUrl = `https://instagram.com/${CONFIG.instagram}`
+export const instagramUrl = `https://www.instagram.com/${CONFIG.instagram}/`
 
 export const whatsappUrl = (text = '') =>
   `https://wa.me/${CONFIG.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`

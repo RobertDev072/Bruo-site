@@ -96,4 +96,11 @@ export const services = [
   },
 ]
 
-export const pages = [home, ...services]
+export const galleryPage = {
+  slug: 'galerij',
+  title: 'Projectgalerij met foto’s en video’s | BN Elektra',
+  description: 'Bekijk het werk van BN Elektra, van zonnepanelen op het dak tot thuisbatterijen en groepenkasten. Met foto’s, installatievideo’s en de originele Instagramberichten.',
+  photo: 0,
+}
+
+export const pages = [home, ...services, galleryPage]

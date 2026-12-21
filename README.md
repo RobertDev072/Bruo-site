@@ -23,3 +23,12 @@ Laat de eigenaar de website verifiëren in Google Search Console en dien daar
 https://www.bnelektra.nl/sitemap.xml in. Controleer het indexeringsrapport en
 koppel de site aan het juiste Google Bedrijfsprofiel. Bij werk op locatie kan
 de eigenaar een servicegebied opgeven en een privéadres verborgen houden.
+
+## Projectgalerij
+
+De pagina `/galerij` is een momentopname van het Instagramprofiel. Voeg nieuwe
+berichten handmatig toe aan `src/data/gallery.js`. Het veld `post` bevat de
+Instagramcode en `id` is de bestandsnaam zonder extensie. Onder
+`public/media/instagram/` staat per item een WebP-foto of een MP4-video en
+onder `thumbs/` een WebP-voorbeeld. Geef voor video’s de speelduur op in
+`duration` en voor samenwerkingen de oorspronkelijke auteur in `credit`.

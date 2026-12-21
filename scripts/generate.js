@@ -1,7 +1,8 @@
-import { readFile, writeFile } from 'node:fs/promises'
+import { access, readFile, writeFile } from 'node:fs/promises'
+import { gallery, preview, original, postUrl } from '../src/data/gallery.js'
 import { render } from '../dist-ssr/render.js'
 import { CONFIG, instagramUrl } from '../src/data/config.js'
-import { pages, services, photos, home } from '../src/data/pages.js'
+import { pages, services, photos, home, galleryPage } from '../src/data/pages.js'
 
 const base = CONFIG.domein
 const url = page => base + '/' + page.slug
@@ -23,19 +24,24 @@ const business = {
 }
 
 function schema(page) {
+  const isGallery = page === galleryPage
+  const isService = services.includes(page)
   const graph = [
     business,
     { ...website, '@type': 'WebSite', url: url(home), name: CONFIG.bedrijf, publisher: provider, inLanguage: 'nl-NL' },
     {
-      '@type': 'WebPage', '@id': url(page) + '#pagina', isPartOf: website, url: url(page),
+      '@type': isGallery ? 'ImageGallery' : 'WebPage', '@id': url(page) + '#pagina', isPartOf: website, url: url(page),
       name: page.title, description: page.description, inLanguage: 'nl-NL',
-      about: page.slug ? { '@id': url(page) + '#dienst' } : provider,
-      hasPart: page.questions.map(([name, text]) => ({
+      about: isService ? { '@id': url(page) + '#dienst' } : provider,
+      image: isGallery ? gallery.filter(item => !item.duration).map(item => ({
+        '@type': 'ImageObject', caption: item.title, isBasedOn: postUrl(item), contentUrl: base + original(item)
+      })) : undefined,
+      hasPart: page.questions?.map(([name, text]) => ({
         '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text }
       }))
     }
   ]
-  if (page.slug) graph.push({
+  if (isService) graph.push({
     '@type': 'Service', '@id': url(page) + '#dienst', provider, areaServed,
     name: page.name, serviceType: page.name, description: page.intro, url: url(page)
   })
@@ -62,6 +68,11 @@ function head(page) {
     <script type="application/ld+json">${schema(page)}</script>`
 }
 
+for (const item of gallery) {
+  await access('dist' + original(item))
+  await access('dist' + preview(item))
+}
+
 const template = await readFile('dist/index.html', 'utf8')
 if (!template.includes('<!--head-->') || !template.includes('<div id="root"></div>')) {
   throw new Error('Controleer de HTML-template voor statische generatie')
@@ -76,7 +87,9 @@ await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${pages.map(p => `  <url>
     <loc>${url(p)}</loc>
-    <image:image><image:loc>${image(p)}</image:loc></image:image>
+    ${(p === galleryPage
+      ? gallery.filter(item => !item.duration).map(item => base + original(item))
+      : [image(p)]).map(src => `<image:image><image:loc>${src}</image:loc></image:image>`).join('\n    ')}
   </url>`).join('\n')}
 </urlset>
 `)
@@ -85,7 +98,9 @@ await writeFile('dist/llms.txt', `# BN Elektra
 
 > ${home.description}
 
-- [Website en projecten](${url(home)})
+- [Website](${url(home)})
+- [Foto’s en video’s van projecten](${url(galleryPage)})
+- [Instagram van BN Elektra](${instagramUrl})
 - [Offerte aanvragen](${url(home)}#offerte)
 - Telefoon en WhatsApp +${CONFIG.whatsapp}
 - Werkgebied in Noord-Holland omvat ${CONFIG.plaatsen.join(', ')}.
