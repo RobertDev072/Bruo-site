@@ -1,13 +1,63 @@
-import { useState } from 'react'
-import { photos } from '../data/pages.js'
+import { useEffect, useRef, useState } from 'react'
 import { CONFIG } from '../data/config.js'
 
+const film = '/media/bn-elektra-projecten.mp4'
+
+function ProjectFilm() {
+  const ref = useRef(null)
+  const [playing, setPlaying] = useState(false)
+  const [failed, setFailed] = useState(false)
+
+  function play() {
+    const video = ref.current
+    if (!video.src) video.src = film
+    video.muted = true
+    video.play().catch(() => setPlaying(false))
+  }
+
+  useEffect(() => {
+    const video = ref.current
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => {
+      if (motion.matches || navigator.connection?.saveData) video.pause()
+      else play()
+    }
+    let resume = false
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        resume = !video.paused
+        video.pause()
+      } else if (resume) {
+        resume = false
+        update()
+      }
+    })
+    update()
+    visibility.observe(video)
+    motion.addEventListener('change', update)
+    return () => {
+      visibility.disconnect()
+      motion.removeEventListener('change', update)
+    }
+  }, [])
+
+  return <div className="hero-film">
+    <video ref={ref} muted playsInline loop poster="/media/bn-elektra-projecten.webp"
+      aria-hidden="true" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
+      onError={() => setFailed(true)} />
+    {!failed && <button className="film-toggle" aria-label={playing ? 'Achtergrondvideo pauzeren' : 'Achtergrondvideo afspelen'}
+      onClick={() => playing ? ref.current.pause() : play()}>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d={playing ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M7 4v16l13-8z'} />
+      </svg>
+    </button>}
+  </div>
+}
+
 export default function Hero() {
-  const [current, setCurrent] = useState(0)
-  const [src, caption] = photos[current]
-  const move = n => setCurrent(i => (i + n + photos.length) % photos.length)
   return (
     <section className="hero" id="hero">
+      <ProjectFilm />
       <div className="container">
         <div className="intro">
           <p className="label">BN Elektra · Noord-Holland</p>
@@ -23,14 +73,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <figure className="showcase">
-        <img src={'/media/' + src + '.jpg'} alt={caption} fetchpriority="high" />
-        <figcaption>
-          <div aria-live="polite"><small>Project {String(current + 1).padStart(2, '0')} / {String(photos.length).padStart(2, "0")}</small>{caption}</div>
-          <button aria-label="Vorige foto" onClick={() => move(-1)}>←</button>
-          <button aria-label="Volgende foto" onClick={() => move(1)}>→</button>
-        </figcaption>
-      </figure>
     </section>
   )
 }
