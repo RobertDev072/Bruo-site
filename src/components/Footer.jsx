@@ -7,8 +7,8 @@ export default function Footer() {
     <div className="container section">
       <div><a href="/"><Logo /></a>
         <p>Elektricien in regio Alkmaar</p>
+        {CONFIG.kvk && <p>{`KvK-nummer ${CONFIG.kvk}`}</p>}
         <a href="/galerij">Projectgalerij</a>
-        {CONFIG.kvk && <p>KvK {CONFIG.kvk}</p>}
       </div>
       <div>
         <h3>Contact met Bruno</h3>

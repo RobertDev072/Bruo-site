@@ -24,7 +24,7 @@ export const CONFIG = {
     'Schagen', 'Warmenhuizen', 'Obdam', 'Hoorn',
   ],
 
-  kvk: '',                              // TODO: KvK-nummer (leeg = niet tonen)
+  kvk: '42126984',
 
 }
 

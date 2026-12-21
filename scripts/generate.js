@@ -14,6 +14,9 @@ const business = {
   ...provider, '@type': 'Electrician', name: CONFIG.bedrijf,
   url: url(home), logo: base + '/media/logo.svg', image: image(home),
   telephone: '+' + CONFIG.whatsapp, sameAs: [instagramUrl], areaServed,
+  identifier: CONFIG.kvk ? {
+    '@type': 'PropertyValue', propertyID: 'KVK', name: 'KvK-nummer', value: CONFIG.kvk,
+  } : undefined,
   description: home.description,
   hasOfferCatalog: {
     '@type': 'OfferCatalog', name: 'Elektrotechnische diensten',
@@ -103,7 +106,7 @@ await writeFile('dist/llms.txt', `# BN Elektra
 - [Instagram van BN Elektra](${instagramUrl})
 - [Offerte aanvragen](${url(home)}#offerte)
 - Telefoon en WhatsApp +${CONFIG.whatsapp}
-- Werkgebied in Noord-Holland omvat ${CONFIG.plaatsen.join(', ')}.
+${CONFIG.kvk ? `- KvK-nummer ${CONFIG.kvk}\n` : ''}- Werkgebied in Noord-Holland omvat ${CONFIG.plaatsen.join(', ')}.
 
 ## Diensten
 
