@@ -1,45 +1,36 @@
-import { IconBolt, IconPanelen, IconBatterij, IconLaadpaal } from './icons.jsx'
+import { useState } from 'react'
+import { photos } from '../data/pages.js'
+import { CONFIG } from '../data/config.js'
 
 export default function Hero() {
+  const [current, setCurrent] = useState(0)
+  const [src, caption] = photos[current]
+  const move = n => setCurrent(i => (i + n + photos.length) % photos.length)
   return (
     <section className="hero" id="hero">
-      <div className="hero-bg" aria-hidden="true" data-parallax="-0.12" />
-      <div className="hero-glow" aria-hidden="true" />
-
-      {/* zwevende energie-vormen */}
-      <span className="orb orb-1" aria-hidden="true" data-parallax="0.18" />
-      <span className="orb orb-2" aria-hidden="true" data-parallax="0.28" />
-      <span className="hero-icon hi-1" aria-hidden="true" data-parallax="0.4"><IconPanelen /></span>
-      <span className="hero-icon hi-2" aria-hidden="true" data-parallax="0.55"><IconBatterij /></span>
-      <span className="hero-icon hi-3" aria-hidden="true" data-parallax="0.32"><IconLaadpaal /></span>
-      <span className="hero-icon hi-4" aria-hidden="true" data-parallax="0.48"><IconBolt /></span>
-
-      <div className="container hero-inner">
-        <p className="hero-eyebrow" data-reveal>
-          <span className="pulse-dot" /> BN Elektra · Regio Alkmaar
-        </p>
-        <h1 className="hero-title" data-reveal="up">
-          Zonnepanelen, thuisbatterijen &amp;{" "}
-          <span className="accent-text">laadpalen</span>
-        </h1>
-        <p className="hero-sub" data-reveal="up">
-          Bruno installeert zonnepanelen, thuisbatterijen en laadpalen in Alkmaar, Heerhugowaard en omgeving. Ook voor je meterkast en verlichting kun je bij hem terecht.
-        </p>
-        <div className="hero-actions" data-reveal="up">
-          <a href="#offerte" className="btn btn-primary btn-lg">Gratis offerte aanvragen</a>
-          <a href="#werk" className="btn btn-ghost btn-lg">Bekijk ons werk</a>
+      <div className="container">
+        <div className="intro">
+          <p className="label">BN Elektra · Noord-Holland</p>
+          <h1>Elektricien in<br /><em>regio Alkmaar</em></h1>
+          <p className="lead">Ik ben Bruno. Ik installeer zonnepanelen, thuisbatterijen en laadpalen in Alkmaar, Heerhugowaard en omgeving. Ook voor je groepenkast kun je bij mij terecht.</p>
+          <div className="actions">
+            <a className="btn" href="#offerte">Gratis offerte <span aria-hidden="true" className="arrow" /></a>
+            <a className="tel" href={'tel:+' + CONFIG.whatsapp}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-3 1Q5 19 3 6q-.5-3 1-3Z" />
+              </svg>06 42 47 30 22
+            </a>
+          </div>
         </div>
-
-        <ul className="hero-stats" aria-label="Kerncijfers" data-stagger="120">
-          <li data-reveal="up"><strong>100%</strong><span>Vrijblijvende offerte</span></li>
-          <li data-reveal="up"><strong>A-merken</strong><span>SolaX &amp; Alpha ESS</span></li>
-          <li data-reveal="up"><strong>Vakwerk</strong><span>Net &amp; veilig geïnstalleerd</span></li>
-        </ul>
       </div>
-
-      <a href="#diensten" className="scroll-cue" aria-label="Scroll naar beneden">
-        <span></span>
-      </a>
+      <figure className="showcase">
+        <img src={'/media/' + src + '.jpg'} alt={caption} fetchpriority="high" />
+        <figcaption>
+          <div aria-live="polite"><small>Project {String(current + 1).padStart(2, '0')} / {String(photos.length).padStart(2, "0")}</small>{caption}</div>
+          <button aria-label="Vorige foto" onClick={() => move(-1)}>←</button>
+          <button aria-label="Volgende foto" onClick={() => move(1)}>→</button>
+        </figcaption>
+      </figure>
     </section>
   )
 }

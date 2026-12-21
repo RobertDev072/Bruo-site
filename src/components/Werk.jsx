@@ -1,56 +1,31 @@
 import { instagramUrl } from '../data/config.js'
-import Carousel from './Carousel.jsx'
-
-const FOTOS = [
-  { src: '/media/werk-collage-panelen.jpg', alt: 'Montage van zonnepanelen op een plat dak — voor en na', cap: 'Zonnepanelen · plaatsing op plat dak' },
-  { src: '/media/panelen-dak.jpg', alt: 'Full-black zonnepanelen op een plat dak', cap: 'Zonnepanelen · full-black' },
-  { src: '/media/batterij-solax-hal.jpg', alt: 'SolaX Power thuisbatterij', cap: 'Thuisbatterij · SolaX Power' },
-  { src: '/media/batterij-buiten-alpha.jpg', alt: 'Alpha ESS thuisbatterijen buiten', cap: 'Thuisbatterijen · Alpha ESS' },
-  { src: '/media/meterkast.jpg', alt: 'Nieuwe groepenkast netjes aangesloten', cap: 'Groepenkast · uitgebreid' },
-  { src: '/media/batterij-solax-kamer.jpg', alt: 'SolaX Power thuisbatterij met aansluiting', cap: 'Thuisbatterij · installatie' },
-  { src: '/media/batterij-solax-zolder.jpg', alt: 'SolaX Power thuisbatterij op zolder', cap: 'Thuisbatterij · SolaX' },
-]
+import { photos } from '../data/pages.js'
 
 export default function Werk() {
-  return (
-    <section className="section section-alt" id="werk">
-      <div className="container">
-        <div className="section-head" data-reveal>
-          <p className="section-eyebrow">Ons werk</p>
-          <h2 className="section-title">Recent geïnstalleerd</h2>
-          <p className="section-lead">Een greep uit recente projecten. Netjes weggewerkt, veilig aangesloten en klaar voor de toekomst.</p>
-        </div>
-
-        <div data-reveal="zoom">
-          <Carousel slides={FOTOS} />
-        </div>
-
-        <h3 className="video-head" data-reveal>Bekijk het in beweging</h3>
-        <div className="video-grid video-grid-3" data-stagger="120">
-          <div className="video-card" data-reveal="up">
-            <video controls preload="metadata" playsInline poster="/media/panelen-dak.jpg">
-              <source src="/media/werk-video-1.mp4" type="video/mp4" />
-              Je browser ondersteunt geen video.
-            </video>
-          </div>
-          <div className="video-card" data-reveal="up">
-            <video controls preload="metadata" playsInline poster="/media/batterij-buiten-alpha.jpg">
-              <source src="/media/werk-video-2.mp4" type="video/mp4" />
-              Je browser ondersteunt geen video.
-            </video>
-          </div>
-          <div className="video-card" data-reveal="up">
-            <video controls preload="metadata" playsInline>
-              <source src="/media/werk-video-3.mp4" type="video/mp4" />
-              Je browser ondersteunt geen video.
-            </video>
-          </div>
-        </div>
-        <p className="video-note" data-reveal>
-          Meer projecten volgen op{' '}
-          <a className="ig-inline" href={instagramUrl} target="_blank" rel="noreferrer">Instagram</a>.
-        </p>
+  return <section id="werk" className="dark">
+    <div className="container section">
+      <p className="label">Projecten</p>
+      <div className="project-title"><h2>Bij mensen thuis</h2><a href={instagramUrl}>Meer op Instagram</a></div>
+      <div className="projects">
+        {[2, 4, 3].map(i => {
+          const [src, caption] = photos[i]
+          return <figure key={src}>
+            <a href={'/media/' + src + '.jpg'}>
+              <img loading="lazy" src={'/media/' + src + '.jpg'} alt={caption} />
+            </a>
+            <figcaption>{caption}</figcaption>
+          </figure>
+        })}
       </div>
-    </section>
-  )
+      <details>
+        <summary>Bekijk drie installatievideo’s</summary>
+        <div className="projects">
+          {['SolaX in de hal', 'Batterij buiten', 'SolaX binnenshuis'].map((title, i) =>
+            <video key={title} aria-label={title} controls playsInline preload="none"
+              poster={`/media/project-${i + 1}.jpg`} src={`/media/werk-video-${i + 1}.mp4`} />
+          )}
+        </div>
+      </details>
+    </div>
+  </section>
 }

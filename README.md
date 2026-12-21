@@ -1,71 +1,25 @@
-# bnelektra
+# BN Elektra
 
-Website voor **bnelektra** — _slimme elektriciteit, energie voor de toekomst_.
-Zonnepanelen, thuisbatterijen, laadpalen, verlichting en meterkast/groepenkast-werk.
+React 18, Vite en statische HTML voor https://www.bnelektra.nl/.
 
-## Stack
+## Ontwikkeling
 
-- [Vite](https://vite.dev/) + [React 18](https://react.dev/)
-- Eén-pagina site, volledig responsive, WhatsApp-offerteformulier (geen backend nodig)
+Gebruik `npm ci` en `npm run dev`. Draai `npm run build` voor productie.
+De build genereert in `dist/` de homepage, dienstenpagina’s, sitemap en llms.txt.
+De tijdelijke React-serverbundel in `dist-ssr/` is alleen nodig tijdens de build.
+Vercel serveert de HTML-bestanden op URL’s zonder extensie en zonder afsluitende slash.
 
-## Lokaal draaien
+## Onderhoud
 
-```bash
-npm install
-npm run dev
-```
+- Contactgegevens en werkgebied staan in `src/data/config.js`. Bevestig het e-mailadres bij Bruno. Voeg alleen een gecontroleerd KvK-nummer toe.
+- Beheer de teksten, vragen, foto’s en pagina-URL’s in `src/data/pages.js`. Bij nieuwe diensten ook een icoon en formulieroptie toevoegen.
+- De sitemap en metadata volgen de paginagegevens via `scripts/generate.js`. Pas bij een domeinwijziging ook `public/robots.txt` aan.
+- De offerteknop opent een concept in WhatsApp. De klant verstuurt dat zelf.
+- Test na publicatie de URL’s in https://www.bnelektra.nl/sitemap.xml en een onbekende URL die een 404 moet geven.
 
-Bouwen voor productie:
+## Google
 
-```bash
-npm run build      # output in dist/
-npm run preview    # dist/ lokaal bekijken
-```
-
-## Aanpassen
-
-Alle bedrijfsgegevens (WhatsApp-nummer, e-mail, Instagram, werkgebied, KvK) staan
-op één plek in [`src/data/config.js`](src/data/config.js).
-
-Het woordmerk staat in `public/media/logo.svg`.
-
-## SEO
-
-De belangrijkste SEO staat statisch in [`index.html`](index.html): keyword-titel,
-meta-description, Open Graph/Twitter-preview en **structured data** (schema.org
-`Electrician`). Verder: [`public/robots.txt`](public/robots.txt) en
-[`public/sitemap.xml`](public/sitemap.xml), plus een crawlbare `<noscript>`-fallback.
-
-**Nog doen voor maximale vindbaarheid:**
-
-1. Vervang overal `https://www.bnelektra.nl` door de echte domeinnaam
-   (`index.html`, `robots.txt`, `sitemap.xml`, `config.js`).
-2. Vul `plaats` en `regio` in [`src/data/config.js`](src/data/config.js) — lokale
-   SEO ("zonnepanelen + plaatsnaam") levert de meeste klanten op.
-3. Meld de site aan bij **Google Search Console** en zet een **Google Bedrijfsprofiel**
-   op — cruciaal voor een lokale ZZP.
-
-## Instagram-feed automatisch op de site
-
-De site kan Bruno's nieuwste Instagram-posts automatisch tonen. Instagram staat geen
-directe koppeling toe zonder tussenstap, daarom gebruiken we een gratis feed-dienst:
-
-1. Ga naar [behold.so](https://behold.so) en maak een gratis account.
-2. Koppel Bruno's Instagram-account (eenmalig) en maak een feed aan.
-3. Kopieer de **JSON feed-URL** en plak die in `instagramFeedUrl` in
-   [`src/data/config.js`](src/data/config.js).
-
-Nieuwe posts verschijnen daarna vanzelf op de site. Zolang het veld leeg is, toont de
-site netjes een "Volg ons"-knop. (De feed-component leest elke JSON-feed met dezelfde
-opbouw, dus een eigen serverless-oplossing via de Meta Graph API kan later ook.)
-
-## Structuur
-
-```
-public/media/     foto's, video's, favicon en logo.svg
-src/
-  data/config.js  centrale bedrijfsgegevens
-  components/      Header, Hero, Diensten, Werk, Waarom, Werkgebied, Offerte, Footer, ...
-  hooks/           scroll-reveal animatie
-  index.css        huisstijl (zwart + zilver/blauw gradient)
-```
+Laat de eigenaar de website verifiëren in Google Search Console en dien daar
+https://www.bnelektra.nl/sitemap.xml in. Controleer het indexeringsrapport en
+koppel de site aan het juiste Google Bedrijfsprofiel. Bij werk op locatie kan
+de eigenaar een servicegebied opgeven en een privéadres verborgen houden.

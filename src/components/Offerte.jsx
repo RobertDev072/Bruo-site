@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CONFIG, whatsappUrl, mailtoUrl } from '../data/config.js'
+import { whatsappUrl, mailtoUrl } from '../data/config.js'
 import { IconWhatsApp } from './icons.jsx'
 
 const DIENSTEN = [
@@ -23,15 +23,15 @@ function buildBericht(f) {
     `Naam: ${f.naam}`,
     `Telefoon: ${f.telefoon}`,
     f.email && `E-mail: ${f.email}`,
-    f.plaats && `Adres/plaats: ${f.plaats}`,
+    f.plaats && `Plaats: ${f.plaats}`,
     `Dienst: ${f.dienst}`,
     f.bericht && `Toelichting: ${f.bericht}`,
   ].filter(Boolean)
   return r.join('\n')
 }
 
-export default function Offerte() {
-  const [f, setF] = useState(LEEG)
+export default function Offerte({ dienst = '' }) {
+  const [f, setF] = useState({ ...LEEG, dienst })
   const [errors, setErrors] = useState({})
   const [verzonden, setVerzonden] = useState(false)
 
@@ -67,18 +67,10 @@ export default function Offerte() {
     <section className="section" id="offerte">
       <div className="container">
         <div className="offerte-wrap">
-          <div className="offerte-intro" data-reveal>
-            <p className="section-eyebrow">Gratis &amp; vrijblijvend</p>
-            <h2 className="section-title">Vraag je offerte aan</h2>
-            <p className="section-lead">
-              Vul je gegevens in en klik op verzenden. Je WhatsApp opent met alles al ingevuld —
-              je hoeft alleen nog op verzenden te tikken. Bruno neemt zo snel mogelijk contact op.
-            </p>
-            <ul className="offerte-benefits">
-              <li>Binnen 1 werkdag reactie</li>
-              <li>Persoonlijk advies op maat</li>
-              <li>Geen kosten, geen verplichtingen</li>
-            </ul>
+          <div className="offerte-intro">
+            <p className="label">Gratis en vrijblijvend</p>
+            <h2>Vertel me over je klus</h2>
+            <p>Vul het formulier in om je aanvraag klaar te zetten in WhatsApp. Je kunt daar een foto toevoegen en het bericht zelf versturen.</p>
             <div className="offerte-direct">
               <a className="btn btn-whatsapp" href={whatsappUrl('Hallo Bruno, ik heb een vraag over jullie diensten.')} target="_blank" rel="noreferrer">
                 <IconWhatsApp aria-hidden="true" /> Direct appen
@@ -87,10 +79,10 @@ export default function Offerte() {
             </div>
           </div>
 
-          <form className="offerte-form card" onSubmit={onSubmit} noValidate>
+          <form method="post" className="offerte-form card" onSubmit={onSubmit}>
             <div className="field">
               <label htmlFor="f-naam">Naam <span>*</span></label>
-              <input id="f-naam" name="naam" type="text" autoComplete="name" value={f.naam} onChange={update}
+              <input id="f-naam" name="naam" required type="text" autoComplete="name" value={f.naam} onChange={update}
                      className={errors.naam ? 'invalid' : ''} placeholder="Voor- en achternaam" />
               {errors.naam && <small className="err">{errors.naam}</small>}
             </div>
@@ -98,7 +90,7 @@ export default function Offerte() {
             <div className="field-row">
               <div className="field">
                 <label htmlFor="f-tel">Telefoon <span>*</span></label>
-                <input id="f-tel" name="telefoon" type="tel" autoComplete="tel" value={f.telefoon} onChange={update}
+                <input id="f-tel" name="telefoon" required type="tel" autoComplete="tel" value={f.telefoon} onChange={update}
                        className={errors.telefoon ? 'invalid' : ''} placeholder="06 12 34 56 78" />
                 {errors.telefoon && <small className="err">{errors.telefoon}</small>}
               </div>
@@ -110,14 +102,14 @@ export default function Offerte() {
             </div>
 
             <div className="field">
-              <label htmlFor="f-plaats">Adres / plaats</label>
+              <label htmlFor="f-plaats">Woonplaats</label>
               <input id="f-plaats" name="plaats" type="text" autoComplete="address-level2" value={f.plaats} onChange={update}
-                     placeholder="Straat + plaats" />
+                     placeholder="Bijvoorbeeld Alkmaar" />
             </div>
 
             <div className="field">
               <label htmlFor="f-dienst">Waar kan Bruno mee helpen? <span>*</span></label>
-              <select id="f-dienst" name="dienst" value={f.dienst} onChange={update}
+              <select id="f-dienst" name="dienst" required value={f.dienst} onChange={update}
                       className={errors.dienst ? 'invalid' : ''}>
                 <option value="" disabled>Kies een dienst…</option>
                 {DIENSTEN.map((d) => <option key={d}>{d}</option>)}
@@ -132,17 +124,17 @@ export default function Offerte() {
             </div>
 
             <button type="submit" className="btn btn-primary btn-lg btn-block">
-              Verstuur via WhatsApp
+              Verder in WhatsApp
             </button>
 
             {verzonden && (
               <p className="form-sent">
-                ✓ WhatsApp is geopend. Zie je het niet? <a href="#" onClick={onSubmit}>Klik hier</a> of{' '}
+                Opent WhatsApp niet? <a href="#" onClick={onSubmit}>Klik hier</a> of{' '}
                 <a href="#" onClick={perMail}>stuur per e-mail</a>.
               </p>
             )}
             <p className="form-privacy">
-              Door te verzenden open je WhatsApp met je bericht. Je gegevens worden{' '}
+              Je gegevens worden{' '}
               <strong>niet</strong> op deze website opgeslagen.
             </p>
           </form>
